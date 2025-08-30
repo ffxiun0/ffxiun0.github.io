@@ -15,7 +15,7 @@
     <dl>
         <dt>FF11連携検索辞書</dt>
         <dd>
-            <a href="https://github.com/ffxiun0/scdic/releases/download/r20250822/scdic-20250822.zip">scdic-20250822.zip</a>
+            <a href="https://github.com/ffxiun0/scdic/releases/download/r20250830/scdic-20250830.zip">scdic-20250830.zip</a>
         </dd>
         <dt>ソースコード</dt>
         <dd><a href="https://github.com/ffxiun0/scdic">https://github.com/ffxiun0/scdic</a></dd>
@@ -29,47 +29,29 @@
             <th>用途</th>
         </tr>
         <tr>
-            <td rowspan="4">FF11連携検索辞書</td>
-            <td rowspan="2">WSのみ</td>
-            <td>scdic-main-google.txt</td>
-            <td>Google 日本語入力用</td>
+            <td rowspan="2">FF11連携検索辞書</td>
+            <td>WSのみ</td>
+            <td>scdic-main.txt</td>
+            <td rowspan="4">Google 日本語入力、MS IME へのインポート用</td>
         </tr>
         <tr>
-            <td>scdic-main-win10.txt</td>
-            <td>Microsoft IME ユーザー辞書用</td>
+            <td>ペット技含む</td>
+            <td>scdic-main+pet.txt</td>
         </tr>
         <tr>
-            <td rowspan="2">ペット技含む</td>
-            <td>scdic-main+pet-google.txt</td>
-            <td>Google 日本語入力用</td>
+            <td rowspan="2">FF11連携しない検索辞書<br />（連携が発生しない組合せを検索）</td>
+            <td>WSのみ</td>
+            <td>scdic-nochain.txt</td>
         </tr>
         <tr>
-            <td>scdic-main+pet-win10.txt</td>
-            <td>Microsoft IME ユーザー辞書用</td>
-        </tr>
-        <tr>
-            <td rowspan="4">FF11連携しない検索辞書<br />（連携が発生しない組合せを検索）</td>
-            <td rowspan="2">WSのみ</td>
-            <td>scdic-nochain-google.txt</td>
-            <td>Google 日本語入力用</td>
-        </tr>
-        <tr>
-            <td>scdic-nochain-win10.txt</td>
-            <td>Microsoft IME ユーザー辞書用</td>
-        </tr>
-        <tr>
-            <td rowspan="2">ペット技含む</td>
-            <td>scdic-nochain+pet-google.txt</td>
-            <td>Google 日本語入力用</td>
-        </tr>
-        <tr>
-            <td>scdic-nochain+pet-win10.txt</td>
-            <td>Microsoft IME ユーザー辞書用</td>
+            <td>ペット技含む</td>
+            <td>scdic-nochain+pet.txt</td>
         </tr>
     </table>
     <ul>
         <li>.dctx ファイルは 10,000 語までしか対応しないため収録していません。</li>
         <li>.dic ファイルはシステム辞書化が失敗するため収録していません。</li>
+        <li><div style="color:red">MS IME では動作が非常に重くなる事があるため、あまりお勧めできません。</div></li>
     </ul>
     <h2>システム要件</h2>
     <ul>
@@ -287,7 +269,7 @@
         <li>zipファイルを展開する。</li>
         <li>Google日本語入力のトレイアイコンを右クリックし「辞書ツール」を開く。</li>
         <li>「管理」＞「新規辞書にインポート」を押す。</li>
-        <li>「ファイルを選択」を押し「scdic-google.txt」を選択する。</li>
+        <li>「ファイルを選択」を押し「scdic-main.txt」を選択する。</li>
         <li>「辞書名」に「FF11連携検索辞書」と入力する。</li>
         <li>「インポート」を押す。</li>
     </ol>
@@ -304,7 +286,7 @@
         <li>メニューから「ファイル」＞「新規作成」を押す。</li>
         <li>「ファイル名」に「FF11連携検索.dic」と入力し「開く」を押す。</li>
         <li>メニューから「ツール」＞「テキスト ファイルからの登録」を押す。</li>
-        <li>「scdic-win10.txt」を選択し「開く」を押す。（5分程度かかります）</li>
+        <li>「scdic-main.txt」を選択し「開く」を押す。（5分程度かかります）</li>
         <li>ユーザー辞書ツールのウィンドウを閉じる。</li>
         <li>IME の詳細設定ウィンドウの「ユーザー辞書」＞「参照」を押す。</li>
         <li>「FF11連携検索.dic」を選択し、開くを押す。</li>
