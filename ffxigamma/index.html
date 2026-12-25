@@ -43,12 +43,14 @@
         <li>
             設定
             <ul>
+                <li><a href="#settings-gamma">ガンマ補正</a></li>
                 <li><a href="#settings-image">画像保存</a></li>
                 <li><a href="#settings-window">ウィンドウ</a></li>
                 <li><a href="#settings-sound">サウンド</a></li>
                 <li><a href="#settings-other">その他</a></li>
             </ul>
         </li>
+        <li><a href="#dx811">DX811 拡張機能</a></li>
         <li><a href="#archives">過去のバージョン</a></li>
     </ul>
     <a name="feature"></a>
@@ -82,19 +84,33 @@
                 <li>ボリュームの調整、ミュートが行える。</li>
             </ul>
         </li>
+        <li>
+            <a href="#dx811">DX811 拡張機能</a>を使用した場合
+            <ul>
+                <li>FFXI のウィンドウ内だけをガンマ補正できる。</li>
+                <li>UAC、ロック画面、デバイスロストから復帰できる。</li>
+                <li>ウィンドウサイズ変更時にアスペクト比を維持できる。</li>
+            </ul>
+        </li>
     </ul>
     <a name="attention"></a>
     <h2>制限・副作用など</h2>
     <ul>
         <li>ウィンドウモード・仮想フルスクリーンモードにのみ対応。</li>
-        <li>FFXI のウィンドウがアクティブの間は他のウィンドウの色合いがおかしくなる。</li>
-        <li>ディスプレイのガンマ値を他のツールなどで変更していた場合は、このツールにてガンマ値が上書きされてしまう。</li>
+        <li>
+            ディスプレイ全体のガンマ補正（DX811 使用時には影響しません）
+            <ul>
+                <li>FFXI のウィンドウがアクティブの間は他のウィンドウの色合いがおかしくなる。</li>
+                <li>ディスプレイのガンマ値を他のツールなどで変更していた場合は、このツールにてガンマ値が上書きされてしまう。</li>
+            </ul>
+        </li>
         <li>ウィンドウが最小化されている場合は画像を保存できない。</li>
         <li>
             管理者権限が必要
             <ul>
                 <li>ホットキーによる画像保存・ボリューム調整</li>
                 <li>ウィンドウ位置を復元する機能</li>
+                <li>DX811 拡張機能のインストール</li>
             </ul>
         </li>
         <!-- 2020/1/14 Windows 7 のサポート終了
@@ -117,18 +133,16 @@
     <a name="requirement"></a>
     <h2>システム要件</h2>
     <ul>
-        <li>.NET Framework 4.8 以降がインストールされている事。</li>
-        <li>Windows 10 以降。</li>
+        <li>Windows 11</li>
+        <li>.NET Framework 4.8</li>
     </ul>
     <a name="download"></a>
     <h2>ダウンロード</h2>
     <dl>
         <dt>アプリ</dt>
-        <dd><a href="https://github.com/ffxiun0/ffxigamma/releases/download/v2.3.2/ffxigamma-2.3.2.zip">ffxigamma-2.3.2.zip</a></dd>
+        <dd><a href="https://github.com/ffxiun0/ffxigamma/releases/download/v3.0/ffxigamma-3.0-x86-net48-setup.exe">ffxigamma-3.0-x86-net48-setup.exe</a></dd>
         <dt>ソースコード</dt>
         <dd><a href="https://github.com/ffxiun0/ffxigamma">https://github.com/ffxiun0/ffxigamma</a></dd>
-        <dt>ライセンス</dt>
-        <dd><a href="https://opensource.org/licenses/MIT">MIT License</a></dd>
     </dl>
     <a name="history"></a>
     <h2>変更履歴</h2>
@@ -238,10 +252,89 @@
             </ul>
         </li>
     </ol>
+    <a name="settings-gamma"></a>
+    <h2>設定（ガンマ補正）</h2>
+    <dl>
+        <dt>無効</dt>
+        <dd>
+            ガンマ補正機能を無効にします。
+            <p></p>
+        </dd>
+        <dt>ディスプレイ</dt>
+        <dd>
+            ディスプレイ全体にガンマ補正を適用します。<br />
+            <p>
+                対象のウィンドウがアクティブになっている間だけガンマ補正を適用し、<br />
+                非アクティブになると元に戻します。
+            </p>
+        </dd>
+        <dt>DX811</dt>
+        <dd>
+            ウィンドウ内だけガンマ補正を適用します。
+            <p>
+                <a href="#dx811">DX811 拡張機能</a>をインストールする事で使用可能になり、切り替わります。<br />
+                別のガンマ補正方式に戻すには DX811 をアンイストールしてください。<br />
+                設定画面のボタンから「インストール」「アンイストール」が行なえます。（管理者権限が必要）
+            </p>
+            <p>
+                DX811 を有効にするとキャプチャ方式は WGC に変更されます。（BitBlt ではキャプチャできなくなるため）<br />
+                また、キャプチャした時点でガンマ補正済みなので、画像保存のガンマ補正も無効になります。
+            </p>
+        </dd>
+        <dt>DX811 設定</dt>
+        <dd>
+            DX811 の設定を行う画面が表示されます
+            <p></p>
+            <dl>
+                <dt>DX811 のガンマ補正を有効にする</dt>
+                <dd>ガンマ補正の有効無効</dd>
+                <dt>ガンマ値</dt>
+                <dd>ガンマ値。PhotshopやGIMPと同じ係数です。（FFXI Gamma本体とは異なり逆数）</dd>
+                <dd>初期値: 1.2222222222222223</dd>
+                <dt>高度な設定</dt>
+                <dd>
+                    <dl>
+                        主に不具合の回避や検証などに使う設定です。
+                        <p></p>
+                        <dt>遅延読み戻し</dt>
+                        <dd>画面のちらつきが出る場合はオフにしてください。</dd>
+                        <dd>オフにするとパフォーマンスは低下します。</dd>
+                        <dt>シェーダーキャッシュ</dt>
+                        <dd>
+                            シェーダーコンパイルがあるため初回ゲームがカクつく事がありますが、<br />
+                            キャッシュが有効ならば次回以降はスムースに動きます。
+                        </dd>
+                        <dt>診断ログ</dt>
+                        <dd>主にデバッグ向けです。</dd>
+                        <dt>GPU タイミングのログ</dt>
+                        <dd>パフォーマンス検証のデバッグ向けです。</dd>
+                    </dl>
+                </dd>
+            </dl>
+        </dd>
+    </dl>
     <a name="settings-image"></a>
     <h2>設定（画像保存）</h2>
     <dl>
-        <dt>ガンマ補正を有効にする</dt>
+        <dt>キャプチャ方式</dt>
+        <dd>
+            <dl>
+                <dt>BitBlt</dt>
+                <dd>
+                    （旧方式）<br />
+                    最新の Windows 11 で Direct X 11 を使ったウィンドウはキャプチャできない事があります。<br />
+                    DX811 使用時には FFXI もキャプチャできなくなるため BitBlt は無効になり WGC で動作します。
+                </dd>
+                <dt>WGC</dt>
+                <dd>
+                    （新方式）<br />
+                    Window Graphics Capture API を使ったキャプチャ方式。(Windows 10 以降)<br />
+                    Direct X 11 を使ったウィンドウもキャプチャできます。<br />
+                    ウィンドウモードではウィンドウ下部左右のラウンド形状もそのままキャプチャされます。(WGC の仕様)
+                </dd>
+            </dl>
+        </dd>
+        <dt>保存する画像にガンマ補正をする</dt>
         <dd>画像をガンマ補正した状態で保存します。</dd>
         <dt>保存先フォルダー</dt>
         <dd>「画像をフォルダーに保存」またはホットキーで保存した場合の保存先。</dd>
@@ -353,6 +446,39 @@
         <dt>通知を表示する</dt>
         <dd>通知領域からのメッセージを表示するかを指定します。</dd>
     </dl>
+    <a name="dx811"></a>
+    <h2>DX811 拡張機能</h2>
+    <p>
+        DX811 は FFXI Gamma プロジェクトで新しく開発した拡張機能です。
+    </p>
+    <p>
+        FFXI Gamma の設定画面から「インストール」「アンイストール」が行なえます。
+    </p>
+    <p>
+        DX811 の DLL (d3d8.dll) を FFXI のフォルダーにインストールすることで動作し、<br />
+        FFXI の Direct X 8 API 呼び出しを Direct X 11 に変換します。<br/>
+    </p>
+    <p>
+        Direct X 11 に変換することでピクセルシェーダーが利用可能になり、<br />
+        これによってゲーム画面の最終結果にピクセルシェーダーを適用して、<br />
+        ウィンドウ内でのガンマ補正を実現しています。
+    </p>
+    <p>
+        API の変換によるオーバヘッドがあるので、環境によってはゲームの動作が重くなる事があります。
+    </p>
+    <p>
+        ガンマ補正以外に以下の機能があります。
+        <ul>
+            <li>UAC、ロック画面、デバイスロストから復帰できる。</li>
+            <li>ウィンドウサイズ変更時にアスペクト比を維持できる。</li>
+        </ul>
+    </p>
+    <p>
+        <dl>
+            <dt>ソースコード</dt>
+            <dd><a href="https://github.com/ffxiun0/dx811">https://github.com/ffxiun0/dx811</a></dd>
+        </dl>
+    </p>
     <a name="archives"></a>
     <h2>過去のバージョン</h2>
     <p>
